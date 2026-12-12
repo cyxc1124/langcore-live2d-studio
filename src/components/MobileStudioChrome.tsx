@@ -85,6 +85,7 @@ interface MobileStudioChromeProps {
   gyroActive?: boolean;
   onResetView: () => void;
   quickActions: React.ReactNode;
+  weChatButton: React.ReactNode;
   onOpenTools: () => void;
   holoCardOpen?: boolean;
   onToggleHoloCard?: () => void;
@@ -175,6 +176,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   gyroActive = false,
   onResetView,
   quickActions,
+  weChatButton,
   onOpenTools,
   holoCardOpen = false,
   onToggleHoloCard,
@@ -263,6 +265,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
           />
         </div>
 
+        {weChatButton}
         {quickActions}
         <div className="flex items-center gap-1 shrink-0">
         {onToggleHoloCard && (

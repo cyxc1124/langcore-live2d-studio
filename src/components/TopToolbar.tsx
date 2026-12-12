@@ -33,6 +33,7 @@ interface TopToolbarProps {
   onSelectCharacter: (id: CharacterId) => void;
   characterLoading?: boolean;
   quickActions: React.ReactNode;
+  weChatButton: React.ReactNode;
   onOpenTools: () => void;
   backgroundStyle: RenderOptions['backgroundStyle'];
   stageThemeLabel?: string;
@@ -138,6 +139,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
     onSelectCharacter,
     characterLoading = false,
     quickActions,
+    weChatButton,
     onOpenTools,
     backgroundStyle,
     stageThemeLabel,
@@ -238,6 +240,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
         </div>
 
         {!holoCardOpen && quickActions}
+        {weChatButton}
 
         {/* Right: Stage Actions + Utilities */}
         <div className="toolbar-actions flex items-center justify-end gap-1.5 flex-1 min-w-0">

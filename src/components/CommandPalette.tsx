@@ -21,6 +21,7 @@ import {
   Layers,
   Maximize2,
   Mic,
+  MessagesSquare,
   Moon,
   MousePointer2,
   Palette,
@@ -76,6 +77,7 @@ interface CommandPaletteProps {
   capabilities: RigCapabilities;
   onOpenEditor: (tab: InspectorTab, parameter?: ParamDefinition) => void;
   onOpenGroup: () => void;
+  onOpenWeChat: () => void;
   feedbackLabel: string;
   onFeedback?: () => void;
   activeExpressionId: string;
@@ -148,6 +150,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = React.memo(
   ({
     onClose,
     onOpenGroup,
+    onOpenWeChat,
     feedbackLabel,
     onFeedback,
     capabilities,
@@ -616,6 +619,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = React.memo(
           icon: <QQLogoIcon className="size-4" />,
           run: onOpenGroup,
         },
+        {
+          id: 'action-wechat',
+          group: 'help',
+          title: t.weChatTitle,
+          keywords: 'wechat weixin contact commissions paid custom Live2D SAR 闪卡 微信 好友码 二维码 付费 有偿 定制',
+          icon: <MessagesSquare size={16} />,
+          run: onOpenWeChat,
+        },
         ...(onFeedback ? [{
           id: 'action-feedback',
           group: 'help' as const,
@@ -661,6 +672,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = React.memo(
       );
     }, [
       onOpenGroup,
+      onOpenWeChat,
       feedbackLabel,
       onFeedback,
       speech.tab,

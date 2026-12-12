@@ -13,12 +13,15 @@
 
 **[▶ Studio を開く](https://langcore-live2d-studio.togetherconsider.workers.dev/)**　·　[キャラを選ぶ](#キャラクター一覧)　·　[クイックスタート](#クイックスタート)　·　[Discord](https://discord.gg/8xuhXXWG8)
 
-**[QQ グループに参加 · 1137322972](https://qm.qq.com/q/y1q9qcWsQa)**
+**[QQ グループに参加 · 1137322972](https://qm.qq.com/q/y1q9qcWsQa)**　·　**[WeChat · Live2D・ホロカードの有償制作](./wechat-contact.jpg)**
 
 <p align="center">
-  <a href="https://mp.weixin.qq.com/s/B-A4C9KAOdot0ZRJD1IBAA"><img src="./wechat-feature.jpg" alt="語核科技公式 WeChat インタビュー" width="50%" /></a>
-  <a href="https://qm.qq.com/q/y1q9qcWsQa"><img src="./qq-group.png" alt="QQグループ langcore-live2d-studio交流群 のQRコード、1137322972" width="25.91%" /></a>
+  <a href="https://mp.weixin.qq.com/s/B-A4C9KAOdot0ZRJD1IBAA"><img src="./wechat-feature.jpg" alt="語核科技公式 WeChat インタビュー" width="48%" /></a>
+  <a href="https://qm.qq.com/q/y1q9qcWsQa"><img src="./qq-group.png" alt="QQグループ langcore-live2d-studio交流群 のQRコード、1137322972" width="24.85%" /></a>
+  <a href="./wechat-contact.jpg"><img src="./wechat-contact.jpg" alt="Live2D・ホロカードの有償制作の相談用 WeChat QR コード" width="25.1%" /></a>
 </p>
+
+WeChat でスキャンして「绿蚁」を友達に追加できます。スマホでは原寸画像を保存し、WeChat のスキャンでアルバムから選択してください。
 
 </div>
 

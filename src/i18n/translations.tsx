@@ -123,6 +123,13 @@ export interface TranslationDict {
   invalidMusic: string;
   playbackFailed: string;
   shareLocalNote: string;
+  weChatLabel: string;
+  weChatTitle: string;
+  weChatAlt: string;
+  weChatGuide: string;
+  weChatPhone: string;
+  weChatSave: string;
+  weChatOriginal: string;
   qqSupportTitle: string;
   qqGuide: string;
   qqJoin: string;
@@ -483,6 +490,13 @@ const ZH_CN: TranslationDict = {
   invalidMusic: "无法读取音频，请选择可播放的 MP3 或 WAV 文件。",
   playbackFailed: "未能播放音乐，请在「音乐」中重新选择。",
   shareLocalNote: "链接不包含本地图片、配饰或音乐。可用快照保存画面。",
+  weChatLabel: '微信定制',
+  weChatTitle: '支持 Live2D 和闪卡有偿定制',
+  weChatAlt: '绿蚁的微信好友二维码',
+  weChatGuide: '用微信扫码添加「绿蚁」。Live2D 可附角色立绘和动作需求，闪卡可附卡面参考图和想要的闪光效果。',
+  weChatPhone: '在这台手机上，先保存好友码，再打开微信「扫一扫」，从相册选取。',
+  weChatSave: '保存好友码',
+  weChatOriginal: '查看原图',
   qqSupportTitle: '加入 QQ 交流群',
   qqGuide: '用 QQ 扫码或点击下方按钮加群。打不开时，复制群号，在 QQ 里搜索群聊。',
   qqJoin: '打开 QQ 加群',
@@ -888,6 +902,13 @@ const ZH_TW: TranslationDict = {
   invalidMusic: "無法讀取音訊，請選擇可播放的 MP3 或 WAV 檔案。",
   playbackFailed: "未能播放音樂，請在「音樂」中重新選擇。",
   shareLocalNote: "連結不包含本機圖片、配飾或音樂。可用快照儲存畫面。",
+  weChatLabel: '微信訂製',
+  weChatTitle: '支援 Live2D 和閃卡付費訂製',
+  weChatAlt: '绿蚁的微信好友二維碼',
+  weChatGuide: '用微信掃碼新增「绿蚁」為好友。Live2D 可附角色立繪和動作需求，閃卡可附卡面參考圖和想要的閃光效果。',
+  weChatPhone: '在這台手機上，先儲存好友碼，再開啟微信「掃一掃」，從相簿選取。',
+  weChatSave: '儲存好友碼',
+  weChatOriginal: '查看原圖',
   qqSupportTitle: '加入 QQ 交流群',
   qqGuide: '用 QQ 掃碼或點擊下方按鈕加群。無法開啟時，複製群號，在 QQ 搜尋群組。',
   qqJoin: '開啟 QQ 加群',
@@ -1293,6 +1314,13 @@ const EN: TranslationDict = {
   invalidMusic: "Cannot open this audio. Try an MP3 or WAV file.",
   playbackFailed: "Playback failed. Choose a track in Music to try again.",
   shareLocalNote: "The link excludes local images, accessories and music. Use Snapshot to save the scene.",
+  weChatLabel: 'WeChat',
+  weChatTitle: 'Paid Live2D and foil card commissions',
+  weChatAlt: 'WeChat contact QR code for 绿蚁',
+  weChatGuide: 'Scan in WeChat to add 绿蚁. For Live2D, share character art and the motions you need. For foil cards, share a design and the shimmer you have in mind.',
+  weChatPhone: 'On this phone, save the code, then use Scan in WeChat and select it from your album.',
+  weChatSave: 'Save QR code',
+  weChatOriginal: 'Open full image',
   qqSupportTitle: 'Join the QQ group',
   qqGuide: 'Scan with QQ or open the invite. If it doesn’t open, copy the number and search for the group in QQ.',
   qqJoin: 'Open invite in QQ',
@@ -1698,6 +1726,13 @@ const JA: TranslationDict = {
   invalidMusic: "音声を開けません。MP3 または WAV でお試しください。",
   playbackFailed: "再生できません。「音楽」で曲を選び直してください。",
   shareLocalNote: "ローカル画像、アクセサリー、音楽はリンクに含まれません。スナップで画面を保存できます。",
+  weChatLabel: 'WeChat',
+  weChatTitle: 'Live2D・ホロカードの有償制作',
+  weChatAlt: '绿蚁 の WeChat 連絡先 QR コード',
+  weChatGuide: 'WeChat でスキャンして「绿蚁」を追加してください。Live2D は立ち絵と動きのご希望、ホロカードは絵柄と光り方の参考を添えてご相談ください。',
+  weChatPhone: '同じスマホなら画像を保存してから、WeChat のスキャンでアルバムから選択してください。',
+  weChatSave: 'QR コードを保存',
+  weChatOriginal: '原寸で開く',
   qqSupportTitle: 'QQ グループに参加',
   qqGuide: 'QQ でコードを読み取るか、招待を開いてください。開けない場合は番号をコピーして QQ でグループを検索できます。',
   qqJoin: 'QQ で招待を開く',
@@ -2103,6 +2138,13 @@ const KO: TranslationDict = {
   invalidMusic: "오디오를 열 수 없어요. MP3 또는 WAV 파일을 선택하세요.",
   playbackFailed: "음악을 재생할 수 없어요. 음악 메뉴에서 다시 선택하세요.",
   shareLocalNote: "링크에 로컬 이미지, 액세서리와 음악이 포함되지 않아요. 스냅샷으로 화면을 저장하세요.",
+  weChatLabel: '위챗 의뢰',
+  weChatTitle: 'Live2D 및 홀로 카드 유료 제작',
+  weChatAlt: '绿蚁 위챗 친구 추가 QR 코드',
+  weChatGuide: '위챗으로 스캔해 绿蚁 님을 친구로 추가하세요. Live2D는 캐릭터 일러스트와 원하는 동작을, 홀로 카드는 도안과 원하는 반짝임 효과를 알려 주세요.',
+  weChatPhone: '같은 휴대폰에서는 이미지를 저장한 뒤 위챗 스캔에서 앨범을 열어 선택하세요.',
+  weChatSave: 'QR 코드 저장',
+  weChatOriginal: '원본 열기',
   qqSupportTitle: 'QQ 그룹 참여',
   qqGuide: 'QQ에서 코드를 스캔하거나 초대를 여세요. 열리지 않으면 번호를 복사해 QQ에서 그룹을 검색하세요.',
   qqJoin: 'QQ에서 초대 열기',

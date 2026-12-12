@@ -123,9 +123,11 @@ export const BrandLink: React.FC<{ compact?: boolean }> = ({ compact = false }) 
       className={`inline-flex items-center gap-0.5 font-bold tracking-[-0.015em] hover:underline shrink-0 rounded-full text-[var(--md-sys-color-primary)] ${
         compact ? 'text-[13px] px-1 h-11 -ml-0.5' : 'text-[14px] px-1.5 h-10 -ml-1.5'
       }`}
+      aria-label="LangCore"
       data-tooltip={t.guideTitle}
     >
       <span>LangCore</span>
+      {compact && <span aria-hidden="true" className="brand-short">LC</span>}
       {!compact && <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />}
     </a>
   );

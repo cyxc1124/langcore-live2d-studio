@@ -1,6 +1,7 @@
 import { copyTextToClipboard, selectCopyField } from '../utils/clipboard';
 import { useRef, useState, type ReactNode } from 'react';
 import qqGroupImage from '../../docs/qq-group.png';
+import weChatContact from '../../docs/wechat-contact.jpg';
 import { useModalDialog } from '../hooks/useModalDialog';
 import {
   Camera, Check, ChevronDown, CircleHelp, Copy, Download, ExternalLink, EyeOff, Globe, Grid3X3, Layers, Link2,
@@ -78,6 +79,32 @@ export function ShareFallback({ url, title, note, onClose }: { url: string; titl
           onClick={selectCopyField}
           className="mt-3 w-full rounded-xl bg-[var(--md-sys-color-surface-container)] p-3 text-base" />
       </label>
+    </Panel>
+  );
+}
+
+export function WeChatContactDialog({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+  return (
+    <Panel title={t.weChatTitle} onClose={onClose}>
+      <div className="wechat-invite">
+        <a className="wechat-image" href={weChatContact} target="_blank" rel="noopener noreferrer"
+          aria-label={t.weChatAlt}>
+          <img src={weChatContact} alt={t.weChatAlt} width="1092" height="1490" />
+        </a>
+        <div className="flex flex-col gap-3">
+          <p className="text-sm leading-relaxed">{t.weChatGuide}</p>
+          <p className="text-xs leading-relaxed text-[var(--md-sys-color-on-surface-variant)]">{t.weChatPhone}</p>
+          <div className="wechat-actions">
+            <a className="md3-interactive" href={weChatContact} download="langcore-wechat.jpg">
+              <Download size={16} />{t.weChatSave}
+            </a>
+            <a className="md3-interactive" href={weChatContact} target="_blank" rel="noopener noreferrer">
+              {t.weChatOriginal}<ExternalLink size={15} />
+            </a>
+          </div>
+        </div>
+      </div>
     </Panel>
   );
 }

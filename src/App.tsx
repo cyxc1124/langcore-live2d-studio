@@ -5,6 +5,7 @@ import {
   EyeOff,
   Lock,
   Maximize2,
+  MessagesSquare,
   PictureInPicture2,
   Redo2,
   RotateCcw,
@@ -103,7 +104,7 @@ import { CUBISM_EXPORT_COPY } from './export/cubismPrompt';
 import { ShortcutHelpModal } from './components/ShortcutHelpModal';
 import { REGION_FEEDBACK_COPY, RegionFeedback } from './components/RegionFeedback';
 import { StudioQuickActions } from './components/StudioQuickActions';
-import { StudioTools, QQGroupDialog, ShareFallback } from './components/StudioTools';
+import { StudioTools, QQGroupDialog, WeChatContactDialog, ShareFallback } from './components/StudioTools';
 import { StudioTour, TourInvite, TOUR_DONE_KEY } from './components/StudioTour';
 import { filterParamDefinitionsForCapabilities } from './components/studioPanelModel';
 import { useStudioExtras } from './components/studioI18nExtras';
@@ -490,7 +491,7 @@ export function App() {
   const extras = useStudioExtras(locale);
   const initialQueryRef = useLazyRef(parseInitialQuery);
   const isObsMode = initialQueryRef.current.obsMode;
-  const [qqOpen, setQQOpen] = useState(false);
+  const [contact, setContact] = useState<'qq' | 'wechat' | null>(null);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [manualShare, setManualShare] = useState<{ url: string; title: string; note?: string } | null>(null);
   const handleOpenTools = useCallback(() => {
@@ -3984,7 +3985,8 @@ export function App() {
   }, [parameterTarget]);
 
   const handleOpenCommandPalette = useCallback(() => setCommandPaletteOpen(true), []);
-  const handleOpenQQ = useCallback(() => setQQOpen(true), []);
+  const handleOpenQQ = useCallback(() => setContact('qq'), []);
+  const handleOpenWeChat = useCallback(() => setContact('wechat'), []);
   const handleCloseCommandPalette = useCallback(() => setCommandPaletteOpen(false), []);
   const handleOpenShortcuts = useCallback(() => setShortcutsOpen(true), []);
   const handleCloseShortcuts = useCallback(() => setShortcutsOpen(false), []);
@@ -4392,6 +4394,12 @@ export function App() {
   const desktopChromeOff = chromeHidden || (holoCardOpen && holoCardSettings.immersive);
   const mobileChromeOff = chromeHidden || mobileFeedback;
   const canGiveFeedback = !miniStageOpen && !petStatus.open && !holoCardOpen;
+  const weChatButton = (
+    <button type="button" className="wechat-contact md3-interactive" onClick={handleOpenWeChat}
+      aria-haspopup="dialog" data-tooltip={t.weChatTitle} aria-label={t.weChatLabel}>
+      <MessagesSquare size={16} aria-hidden="true" />{t.weChatLabel}
+    </button>
+  );
   const quickActions = (
     <StudioQuickActions
       onSearch={handleOpenCommandPalette}
@@ -4428,6 +4436,7 @@ export function App() {
         <>
           <TopToolbar
             quickActions={quickActions}
+            weChatButton={weChatButton}
             activeCharacterId={targetCharacterId}
             onSelectCharacter={handleSelectCharacter}
             characterLoading={isSwitchingCharacter}
@@ -4542,6 +4551,7 @@ export function App() {
         <div inert={mobileChromeOff} aria-hidden={mobileChromeOff} className={mobileChromeOff ? 'chrome-off' : 'contents'}>
         <MobileStudioChrome
           quickActions={quickActions}
+          weChatButton={weChatButton}
           revealGroup={parameterTarget?.group}
           activeCharacterId={targetCharacterId}
           onSelectCharacter={handleSelectCharacter}
@@ -5229,7 +5239,8 @@ export function App() {
         </>
       )}
 
-      {qqOpen && !isObsMode && <QQGroupDialog onClose={() => setQQOpen(false)} />}
+      {!isObsMode && contact === 'wechat' && <WeChatContactDialog onClose={() => setContact(null)} />}
+      {!isObsMode && contact === 'qq' && <QQGroupDialog onClose={() => setContact(null)} />}
       {toolsOpen && !isObsMode && (
         <StudioTools
           mobile={isMobile} online={onlineLabel} theme={theme} render={renderOptions} stageThemeLabel={stageThemeLabel}
@@ -5257,6 +5268,7 @@ export function App() {
           onOpenEditor={handleOpenEditor}
           onClose={handleCloseCommandPalette}
           onOpenGroup={handleOpenQQ}
+          onOpenWeChat={handleOpenWeChat}
           feedbackLabel={REGION_FEEDBACK_COPY[locale].button}
           onFeedback={canGiveFeedback ? openFeedback : undefined}
           activeExpressionId={activeExpressionId}
