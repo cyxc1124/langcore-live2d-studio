@@ -11,6 +11,10 @@ import {
 import type { RigBustConfig, EyeGazeConfig } from '../characters/types';
 import { resolveCanvasPixelCoords } from '../types/petBridge';
 import { evalBezierPath1D, evalCubicWarpDeltaInto } from './bezierWarp';
+import {
+  CROWN_DEPTH_X, CROWN_DEPTH_Y, CROWN_PERSPECTIVE,
+  hairRootBand, hairRootWeight, type HairRootBand,
+} from './hairRoots';
 import { applyGripOffsetInPlace, gripAxisBreaks, sampleGridInto, type GripGridMesh } from './gripBinding';
 import {
   computeClosedEyeOpacity,
@@ -114,6 +118,7 @@ interface UnifiedRigAnchors {
   skirtY: number;
   skirtW: number;
   skirtH: number;
+  hairRoots: HairRootBand | null;
   hasBackHairBounds: boolean;
   backHairTopY: number;
   backHairH: number;
@@ -765,6 +770,11 @@ function computeUnifiedAnchors(
     skirtY: skirtPart ? skirtPart.meta.bounds.y : 0,
     skirtW: skirtPart ? Math.max(1, skirtPart.meta.bounds.w) : 1,
     skirtH: skirtPart ? Math.max(1, skirtPart.meta.bounds.h) : 1,
+    hairRoots: hairRootBand(
+      bangsMain?.meta.bounds,
+      backHairCore?.meta.bounds,
+      (manifest.eyeLCenter[1] + manifest.eyeRCenter[1]) * 0.5,
+    ),
     hasBackHairBounds: Boolean(backHairCore),
     backHairTopY: backHairCore ? backHairCore.meta.bounds.y : 0,
     backHairH: backHairCore ? Math.max(1, backHairCore.meta.bounds.h) : 1,
@@ -1549,6 +1559,18 @@ export class Live2DWebGLRenderer {
     this.tmpY = this.fLiveHeadPivotY + rx * this.fSinHeadRoll + ry * this.fCosHeadRoll;
   }
 
+  private applyHairTransformInPlace(
+    x: number, y: number, rootWeight: number,
+    depthX: number, depthY: number, perspective: number,
+  ): void {
+    this.applyHeadTransformInPlace(
+      x, y,
+      depthX + (CROWN_DEPTH_X - depthX) * rootWeight,
+      depthY + (CROWN_DEPTH_Y - depthY) * rootWeight,
+      perspective + (CROWN_PERSPECTIVE - perspective) * rootWeight,
+    );
+  }
+
   private applyNeckDeformInPlace(xIn: number, yIn: number): void {
     const neckT = Math.max(0, Math.min(1.4, (this.fNeckCollarY - yIn) / this.fNeckSpan));
     if (neckT <= 0.0001) {
@@ -1900,6 +1922,7 @@ export class Live2DWebGLRenderer {
     const sideParentRootY = isLeftPart
       ? anchors.hasSideHairL ? anchors.sideHairLRootY : rootY
       : anchors.hasSideHairR ? anchors.sideHairRRootY : rootY;
+    const hasSideParent = isLeftPart ? anchors.hasSideHairL : anchors.hasSideHairR;
     const sideParentTopY = isLeftPart
       ? anchors.hasSideHairL ? anchors.sideHairLTopY : b.y
       : anchors.hasSideHairR ? anchors.sideHairRTopY : b.y;
@@ -2206,7 +2229,7 @@ export class Live2DWebGLRenderer {
           evalCubicWarpDeltaInto(u, v, this.backHairWarpDx, this.backHairWarpDy, this.warpOut);
           x += this.warpOut[0];
           y += this.warpOut[1];
-          this.applyHeadTransformInPlace(x, y, -0.45, -0.32, 0.04);
+          this.applyHairTransformInPlace(x, y, hairRootWeight(anchors.hairRoots, by0, v), -0.45, -0.32, 0.04);
           x = this.tmpX;
           y = this.tmpY;
           break;
@@ -2225,7 +2248,7 @@ export class Live2DWebGLRenderer {
           const sideSpread = ((bx0 - this.fHeadBase0X) / 220) * breath * 5.0 * tipW;
           x += sway1 * midW + sway2 * tipW + sideSpread;
           y -= Math.abs(sway2) * 0.15 * tipW;
-          this.applyHeadTransformInPlace(x, y, -0.45, -0.32, 0.04);
+          this.applyHairTransformInPlace(x, y, hairRootWeight(anchors.hairRoots, by0, gv), -0.45, -0.32, 0.04);
           x = this.tmpX;
           y = this.tmpY;
           break;
@@ -2256,7 +2279,7 @@ export class Live2DWebGLRenderer {
             y += p.ParamCatEarBounce * 2.0 * edgeFlex - breath * 1.0 * (1 - v);
             this.rotate2DInPlace(x, y, hdRootX, hdRootY, p.ParamCatEarBounce * 0.025);
           }
-          this.applyHeadTransformInPlace(this.tmpX, this.tmpY, 0.38, 0.68, 0.048);
+          this.applyHeadTransformInPlace(this.tmpX, this.tmpY, CROWN_DEPTH_X, CROWN_DEPTH_Y, CROWN_PERSPECTIVE);
           x = this.tmpX;
           y = this.tmpY;
           break;
@@ -2593,7 +2616,8 @@ export class Live2DWebGLRenderer {
           this.rotate2DInPlace(x, y, sideParentRootX, sideParentRootY, -p.ParamHairSide1 * 0.05);
           const sideSign = isLeftPart ? 1 : -1;
           const parallaxX = 0.76 + ax * sideSign * 0.12;
-          this.applyHeadTransformInPlace(this.tmpX, this.tmpY, parallaxX, 0.76, 0.05);
+          const rootWeight = hairRootWeight(anchors.hairRoots, by0, hasSideParent ? gv : 0);
+          this.applyHairTransformInPlace(this.tmpX, this.tmpY, rootWeight, parallaxX, 0.76, 0.05);
           x = this.tmpX;
           y = this.tmpY;
           break;
@@ -2606,7 +2630,7 @@ export class Live2DWebGLRenderer {
           const phaseScale = 1 + strandLag * 0.4;
           x += p.ParamHairFront * 15 * tipW * phaseScale;
           y -= Math.abs(p.ParamHairFront) * 2.8 * tipW;
-          this.applyHeadTransformInPlace(x, y, 0.88, 0.82, 0.05);
+          this.applyHairTransformInPlace(x, y, hairRootWeight(anchors.hairRoots, by0, gv), 0.88, 0.82, 0.05);
           x = this.tmpX;
           y = this.tmpY;
           break;
