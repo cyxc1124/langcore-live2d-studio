@@ -7,6 +7,7 @@ export interface OptionMenuItem {
   id: string;
   label: string;
   active?: boolean;
+  swatch?: string;
   onSelect: () => void;
 }
 
@@ -47,7 +48,9 @@ export const OptionMenu: React.FC<OptionMenuProps> = ({
     const active = Array.from(buttons).find((button) => button.getAttribute('aria-checked') === 'true');
     const target = edge.current === 'last' ? buttons[buttons.length - 1] : edge.current === 'first' ? buttons[0] : active;
     edge.current = null;
-    (target ?? buttons[0]).focus({ preventScroll: true });
+    const button = target ?? buttons[0];
+    button.focus({ preventScroll: true });
+    button.scrollIntoView({ block: 'nearest' });
   }, [open]);
 
   useEffect(() => {
@@ -97,7 +100,7 @@ export const OptionMenu: React.FC<OptionMenuProps> = ({
         }}
       >
         {icon}
-        {!compact && label && <span className="hidden min-[1360px]:inline">{label}</span>}
+        {!compact && label && <span className="toolbar-detail max-w-24 truncate">{label}</span>}
       </button>
       {open && (
         <div
@@ -124,7 +127,7 @@ export const OptionMenu: React.FC<OptionMenuProps> = ({
             buttons[next]?.focus();
           }}
           aria-label={ariaLabel}
-          className="absolute right-0 mt-2 min-w-36 max-h-[calc(100dvh-88px)] overflow-y-auto overscroll-contain p-1.5 rounded-[16px] hig-material z-50 flex flex-col gap-0.5"
+          className="absolute right-0 mt-2 min-w-36 max-h-[calc(100dvh-88px)] studio-scroll overflow-y-auto overscroll-contain p-1.5 rounded-[16px] hig-material z-50 flex flex-col gap-0.5"
           style={{ boxShadow: 'var(--hig-shadow-lg)' }}
         >
           {items.map((item) => (
@@ -138,7 +141,7 @@ export const OptionMenu: React.FC<OptionMenuProps> = ({
                 closeMenu();
                 item.onSelect();
               }}
-              className="md3-interactive w-full min-h-10 px-2.5 rounded-[10px] text-[12.5px] font-medium flex items-center justify-between gap-3 cursor-pointer whitespace-nowrap"
+              className="md3-interactive w-full shrink-0 min-h-10 pointer-coarse:min-h-11 px-2.5 rounded-[10px] text-[12.5px] font-medium flex items-center justify-between gap-3 cursor-pointer whitespace-nowrap"
               style={{
                 background: item.active ? 'var(--md-sys-color-primary-container)' : 'transparent',
                 color: item.active
@@ -146,7 +149,12 @@ export const OptionMenu: React.FC<OptionMenuProps> = ({
                   : 'var(--md-sys-color-on-surface)',
               }}
             >
-              <span>{item.label}</span>
+              {item.swatch && (
+                <span aria-hidden className="size-4 rounded-full border border-[var(--md-sys-color-outline-variant)]"
+                  style={{ backgroundColor: item.swatch }} />
+              )}
+              <span className="flex-1 text-start">{item.label}</span>
+              {item.swatch && <span className="text-[11px] font-mono-num text-[var(--md-sys-color-on-surface-variant)]">{item.swatch}</span>}
               {item.active && <Check className="w-3.5 h-3.5 shrink-0" />}
             </button>
           ))}

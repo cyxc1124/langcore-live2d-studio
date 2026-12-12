@@ -49,44 +49,16 @@ interface StudioTourProps {
 
 export const StudioTour: React.FC<StudioTourProps> = ({ open, isMobile, onClose }) => {
   const { t } = useI18n();
-  const steps = useMemo(
-    () =>
-      (isMobile
-        ? (['header', 'stage', 'hud', 'tabs', 'workshop'] as const)
-        : (['header', 'dock', 'stage', 'inspector', 'hud', 'workshop'] as const)
-      ).map((id) => ({
-        id,
-        title:
-          id === 'header'
-            ? t.tourHeaderTitle
-            : id === 'dock'
-              ? t.tourDockTitle
-              : id === 'stage'
-                ? t.tourStageTitle
-                : id === 'inspector'
-                  ? t.tourInspectorTitle
-                  : id === 'hud'
-                    ? t.tourHudTitle
-                    : id === 'tabs'
-                      ? t.tourTabsTitle
-                      : t.tourWorkshopTitle,
-        body:
-          id === 'header'
-            ? t.tourHeaderBody
-            : id === 'dock'
-              ? t.tourDockBody
-              : id === 'stage'
-                ? isMobile ? t.tourTouchBody : t.tourStageBody
-                : id === 'inspector'
-                  ? t.tourInspectorBody
-                  : id === 'hud'
-                    ? isMobile ? t.tourMobileHudBody : t.tourHudBody
-                    : id === 'tabs'
-                      ? t.tourTabsBody
-                      : t.tourWorkshopBody,
-      })),
-    [isMobile, t],
-  );
+  const steps = useMemo(() => [
+    { id: 'header', title: t.tourHeaderTitle, body: t.tourHeaderBody },
+    { id: 'quick-actions', title: t.tourQuickTitle, body: t.tourQuickBody },
+    ...(!isMobile ? [{ id: 'dock', title: t.tourDockTitle, body: t.tourDockBody }] : []),
+    { id: 'stage', title: t.tourStageTitle, body: isMobile ? t.tourTouchBody : t.tourStageBody },
+    ...(!isMobile ? [{ id: 'inspector', title: t.tourInspectorTitle, body: t.tourInspectorBody }] : []),
+    { id: 'hud', title: t.tourHudTitle, body: isMobile ? t.tourMobileHudBody : t.tourHudBody },
+    ...(isMobile ? [{ id: 'tabs', title: t.tourTabsTitle, body: t.tourTabsBody }] : []),
+    { id: 'workshop', title: t.tourWorkshopTitle, body: t.tourWorkshopBody },
+  ], [isMobile, t]);
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const [hole, setHole] = useState<{ x: number; y: number; w: number; h: number } | null>(null);

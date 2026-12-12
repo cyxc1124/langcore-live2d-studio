@@ -84,6 +84,7 @@ interface MobileStudioChromeProps {
   onChangeMode: (mode: TrackingMode) => void;
   gyroActive?: boolean;
   onResetView: () => void;
+  quickActions: React.ReactNode;
   onOpenTools: () => void;
   holoCardOpen?: boolean;
   onToggleHoloCard?: () => void;
@@ -173,6 +174,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   onChangeMode,
   gyroActive = false,
   onResetView,
+  quickActions,
   onOpenTools,
   holoCardOpen = false,
   onToggleHoloCard,
@@ -246,7 +248,9 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
       {/* 1. Compact Apple HIG Mobile Top Bar */}
       <header
         data-tour="header"
-        className="pointer-events-auto fixed left-2.5 right-2.5 z-30 h-12 px-2.5 rounded-[16px] hig-material flex items-center justify-between gap-1.5 overflow-visible"
+        data-editing={!!activeSheet || auxiliaryOpen || undefined}
+        data-camera={showPiP || undefined}
+        className="studio-mobile-header pointer-events-auto fixed left-2.5 right-2.5 z-30 h-12 px-2.5 rounded-[16px] hig-material flex items-center justify-between gap-1.5 overflow-visible"
         style={{ top: 'max(8px, env(safe-area-inset-top))' }}
       >
         <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -259,6 +263,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
           />
         </div>
 
+        {quickActions}
         <div className="flex items-center gap-1 shrink-0">
         {onToggleHoloCard && (
           <button

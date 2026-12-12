@@ -32,6 +32,7 @@ interface TopToolbarProps {
   activeCharacterId: CharacterId;
   onSelectCharacter: (id: CharacterId) => void;
   characterLoading?: boolean;
+  quickActions: React.ReactNode;
   onOpenTools: () => void;
   backgroundStyle: RenderOptions['backgroundStyle'];
   stageThemeLabel?: string;
@@ -136,6 +137,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
     activeCharacterId,
     onSelectCharacter,
     characterLoading = false,
+    quickActions,
     onOpenTools,
     backgroundStyle,
     stageThemeLabel,
@@ -223,7 +225,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
     return (
       <header
         data-tour="header"
-        className="fixed top-3 left-3 right-3 z-30 h-13 px-3 rounded-[18px] hig-material flex items-center justify-between gap-2"
+        className="studio-desktop-header fixed top-3 left-3 right-3 z-30 h-13 px-3 rounded-[18px] hig-material flex items-center justify-between gap-2"
       >
         {/* Left: Brand Link + Character Switcher Capsule */}
         <div className="flex items-center gap-2 shrink-0 pl-1">
@@ -235,8 +237,10 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
           />
         </div>
 
+        {!holoCardOpen && quickActions}
+
         {/* Right: Stage Actions + Utilities */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="toolbar-actions flex items-center justify-end gap-1.5 flex-1 min-w-0">
           {!holoCardOpen && (
             <>
               <OptionMenu
@@ -270,7 +274,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
                   data-tooltip={stageCopy.castTitle}
                 >
                   <Users className="w-3.5 h-3.5" />
-                  <span className="hidden min-[1360px]:inline">{stageCopy.castButton}</span>
+                  <span className="toolbar-detail">{stageCopy.castButton}</span>
                   {castCount > 1 && <span className="tabular-nums">{castCount}</span>}
                 </button>
               )}
@@ -295,7 +299,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
                   data-tooltip={ACCESSORY_COPY[locale].title}
                 >
                   <Ribbon className="w-3.5 h-3.5" />
-                  <span className="hidden min-[1360px]:inline">{ACCESSORY_COPY[locale].button}</span>
+                  <span className="toolbar-detail">{ACCESSORY_COPY[locale].button}</span>
                   {accessoryCount > 0 && <span className="tabular-nums">{accessoryCount}</span>}
                 </button>
               )}
@@ -332,7 +336,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
               data-tooltip={holoCardOpen ? t.holoExit : t.holoCardModeTooltip}
             >
               {holoCardOpen ? <ArrowLeft size={16} /> : <Gem className="w-3.5 h-3.5" />}
-              {holoCardOpen ? <span>{t.holoExit}</span> : <span className="hidden min-[1100px]:inline">{t.holoCardMode}</span>}
+              {holoCardOpen ? <span>{t.holoExit}</span> : <span className="toolbar-cards">{t.holoCardMode}</span>}
             </button>
           )}
 
@@ -354,7 +358,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
               data-tooltip={SAR_CARD_COPY[locale].tooltip}
             >
               <WandSparkles className="w-3.5 h-3.5" />
-              <span className="hidden min-[1100px]:inline">{SAR_CARD_COPY[locale].button}</span>
+              <span className="toolbar-cards">{SAR_CARD_COPY[locale].button}</span>
             </button>
           )}
 
@@ -371,7 +375,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
             aria-label={t.shareLink}
           >
             <Link2 className="w-3.5 h-3.5" />
-            <span className="hidden min-[1280px]:inline">{t.shareLink}</span>
+            <span className="toolbar-share">{t.shareLink}</span>
           </button>
 
           {!holoCardOpen && (
@@ -388,7 +392,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
                 data-tooltip={t.snapshot}
               >
                 <Camera className="w-3.5 h-3.5" />
-                <span className="hidden min-[1280px]:inline">{t.snapshot}</span>
+                <span className="toolbar-share">{t.snapshot}</span>
               </button>
 
               {petBridgeAvailable && onTogglePet ? (
@@ -410,7 +414,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
                   data-tooltip={petOpen ? t.petRecall : t.petMode}
                 >
                   <PictureInPicture2 className="w-3.5 h-3.5" />
-                  <span className="hidden min-[1360px]:inline">{petOpen ? t.petRunning : t.petMode}</span>
+                  <span className="toolbar-detail">{petOpen ? t.petRunning : t.petMode}</span>
                   {petOpen && (
                     <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#6EF24C' }} />
                   )}
@@ -436,7 +440,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
                     data-tooltip={miniStageOpen ? t.miniStageRecall : t.miniStageTooltip}
                   >
                     <PictureInPicture2 className="w-3.5 h-3.5" />
-                    <span className="hidden min-[1360px]:inline">
+                    <span className="toolbar-detail">
                       {miniStageOpen ? t.miniStageRunning : t.miniStageMode}
                     </span>
                     {miniStageOpen && (
@@ -447,7 +451,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
               )}
 
               <button type="button" aria-label={t.moreTools} aria-haspopup="dialog" onClick={onOpenTools}
-                className="studio-more md3-interactive"><Ellipsis size={18} />{t.moreTools}</button>
+                className="studio-more md3-interactive"><Ellipsis size={18} /><span>{t.moreTools}</span></button>
             </>
           )}
 

@@ -77,6 +77,10 @@ Select a character to try it in Studio. [Art credits and sources](../public/char
 
 ## Quick Start
 
+Select the portrait to switch characters or open the creator’s link. Tap **Commands** or press `⌘K` / `Ctrl+K` to browse tools by tab. Search for a parameter by name or ID in **All** or **Edit** and press Enter to focus its slider.
+
+Use **Box feedback** to mark a detail, add notes and copy or download them. **QQ group** opens the invitation and lets you copy the group number `1137322972`. You decide where to share annotations. Nothing is sent automatically.
+
 ```bash
 npm install
 npm run dev

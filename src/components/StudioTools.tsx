@@ -1,8 +1,9 @@
-import { selectCopyField } from '../utils/clipboard';
-import type { ReactNode } from 'react';
+import { copyTextToClipboard, selectCopyField } from '../utils/clipboard';
+import { useRef, useState, type ReactNode } from 'react';
+import qqGroupImage from '../../docs/qq-group.png';
 import { useModalDialog } from '../hooks/useModalDialog';
 import {
-  Camera, ChevronDown, CircleHelp, Download, EyeOff, Globe, Grid3X3, Layers, Link2,
+  Camera, Check, ChevronDown, CircleHelp, Copy, Download, ExternalLink, EyeOff, Globe, Grid3X3, Layers, Link2,
   Moon, Music2, Ribbon, Search, SquareDashedMousePointer, Sun, Upload, Users, X,
 } from 'lucide-react';
 import { LOCALES, useI18n, type Locale } from '../i18n/translations';
@@ -77,6 +78,48 @@ export function ShareFallback({ url, title, note, onClose }: { url: string; titl
           onClick={selectCopyField}
           className="mt-3 w-full rounded-xl bg-[var(--md-sys-color-surface-container)] p-3 text-base" />
       </label>
+    </Panel>
+  );
+}
+
+const QQ_GROUP_NUMBER = '1137322972';
+
+export function QQGroupDialog({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+  const [result, setResult] = useState<'copied' | 'manual' | null>(null);
+  const number = useRef<HTMLTextAreaElement>(null);
+  const copy = async () => {
+    if (await copyTextToClipboard(QQ_GROUP_NUMBER)) {
+      setResult('copied');
+    } else if (number.current) {
+      number.current.focus();
+      selectCopyField({ currentTarget: number.current });
+      setResult('manual');
+    }
+  };
+  return (
+    <Panel title={t.qqSupportTitle} onClose={onClose}>
+      <div className="qq-invite">
+        <img src={qqGroupImage} alt={t.qqTooltip} width="1068" height="1472" />
+        <div className="flex flex-col gap-2.5">
+          <p className="text-[13px] leading-relaxed">{t.qqGuide}</p>
+          <textarea ref={number} rows={1} readOnly value={QQ_GROUP_NUMBER} aria-label={t.qqLabel}
+            onFocus={selectCopyField} onClick={selectCopyField}
+            className="w-full resize-none select-text text-center text-xl font-mono-num font-semibold tracking-wide" />
+          <a className="md3-interactive" href={QQ_GROUP_URL} target="_blank" rel="noopener noreferrer">
+            {t.qqJoin}<ExternalLink size={15} />
+          </a>
+          <button type="button" className="md3-interactive" onClick={() => void copy()}>
+            {result === 'copied' ? <Check size={16} /> : <Copy size={16} />}{t.qqCopy}
+          </button>
+          <p role="status" className="text-xs text-[var(--md-sys-color-primary)]">
+            {result === 'copied' ? t.qqCopied : result === 'manual' ? t.qqManual : ''}
+          </p>
+        </div>
+      </div>
+      <p className="mt-2 text-xs leading-relaxed text-[var(--md-sys-color-on-surface-variant)]">
+        {t.feedbackGuide}
+      </p>
     </Panel>
   );
 }

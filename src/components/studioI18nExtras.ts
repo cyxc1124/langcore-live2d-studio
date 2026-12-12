@@ -76,7 +76,7 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     shortcutsSubtitle: '键盘优先操作 · 非输入框焦点时单键直接触发',
     shortcutPressHint: '按 ? 随时打开或关闭此帮助',
     shortcutItems: [
-      { keys: ['⌘', 'K'], label: '搜索工具、角色和参数' },
+      { keys: ['⌘', 'K'], label: '命令菜单 · 搜索工具、表情和参数' },
       { keys: ['1', '–', '8'], label: '快速切换8 个预设表情' },
       { keys: ['M'], label: '一键热切换角色' },
       { keys: ['W'], label: '开关网格线框透视' },
@@ -144,7 +144,7 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     shortcutsSubtitle: '鍵盤優先操作 · 非輸入框焦點時單鍵直接觸發',
     shortcutPressHint: '按 ? 隨時開啟或關閉此說明',
     shortcutItems: [
-      { keys: ['⌘', 'K'], label: '搜尋工具、角色和參數' },
+      { keys: ['⌘', 'K'], label: '命令選單 · 搜尋工具、表情和參數' },
       { keys: ['1', '–', '8'], label: '快速切換8 個預設表情' },
       { keys: ['M'], label: '一鍵熱切換角色' },
       { keys: ['W'], label: '開關網格線框透視' },
@@ -212,7 +212,7 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     shortcutsSubtitle: 'Keyboard-first workflow · Single keys work outside text inputs',
     shortcutPressHint: 'Press ? anytime to toggle this guide',
     shortcutItems: [
-      { keys: ['⌘', 'K'], label: 'Search tools, characters and parameters' },
+      { keys: ['⌘', 'K'], label: 'Find tools, expressions and parameters' },
       { keys: ['1', '–', '8'], label: 'Switch expressions (1–8)' },
       { keys: ['M'], label: 'Hot-swap character' },
       { keys: ['W'], label: 'Toggle wireframe mesh' },
@@ -348,7 +348,7 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     shortcutsSubtitle: '입력창 외부에서 단일 키 단축키가 즉시 동작합니다',
     shortcutPressHint: '? 키로 언제든 열거나 닫을 수 있습니다',
     shortcutItems: [
-      { keys: ['⌘', 'K'], label: '의도 기반 명령 팔레트 열기' },
+      { keys: ['⌘', 'K'], label: '명령 메뉴 열기' },
       { keys: ['1', '–', '8'], label: '표정 프리셋 1–8 전환' },
       { keys: ['M'], label: '캐릭터 즉시 전환' },
       { keys: ['W'], label: '메시 와이어프레임 토글' },

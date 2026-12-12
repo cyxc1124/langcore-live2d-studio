@@ -5,6 +5,7 @@ import { needsSafariBleed, stageHome } from '../src/stage/stageLayout.ts';
 test('home framing leaves room above the face in portrait, landscape and tablet viewports', () => {
   for (const [width, height] of [
     [320, 568],
+    [375, 667],
     [390, 844],
     [844, 390],
     [768, 1024],
@@ -13,7 +14,8 @@ test('home framing leaves room above the face in portrait, landscape and tablet 
     const home = stageHome(width, height);
     const occupied = Math.min(1, width / height / 0.75) * home.zoom;
     assert.ok(occupied <= 0.89);
-    assert.ok(((1 - home.panY - occupied) * height) / 2 >= 56);
+    const headRoom = ((1 - home.panY - occupied) * height) / 2;
+    assert.ok(headRoom >= (width < 568 ? 108 : 56) - 1e-6);
     assert.ok(stageHome(width, height, 1).zoom <= 1.05);
   }
   assert.ok(stageHome(390, 844).zoom > stageHome(844, 390).zoom);

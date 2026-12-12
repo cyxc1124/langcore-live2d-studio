@@ -9,7 +9,6 @@ import {
   Redo2,
   RotateCcw,
   Sparkles,
-  SquareDashedMousePointer,
   Undo2,
   Unlock,
   ZoomIn,
@@ -103,7 +102,8 @@ import { PrivacyConfirmDialog } from './components/PrivacyConfirmDialog';
 import { CUBISM_EXPORT_COPY } from './export/cubismPrompt';
 import { ShortcutHelpModal } from './components/ShortcutHelpModal';
 import { REGION_FEEDBACK_COPY, RegionFeedback } from './components/RegionFeedback';
-import { StudioTools, ShareFallback } from './components/StudioTools';
+import { StudioQuickActions } from './components/StudioQuickActions';
+import { StudioTools, QQGroupDialog, ShareFallback } from './components/StudioTools';
 import { StudioTour, TourInvite, TOUR_DONE_KEY } from './components/StudioTour';
 import { filterParamDefinitionsForCapabilities } from './components/studioPanelModel';
 import { useStudioExtras } from './components/studioI18nExtras';
@@ -490,6 +490,7 @@ export function App() {
   const extras = useStudioExtras(locale);
   const initialQueryRef = useLazyRef(parseInitialQuery);
   const isObsMode = initialQueryRef.current.obsMode;
+  const [qqOpen, setQQOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [manualShare, setManualShare] = useState<{ url: string; title: string; note?: string } | null>(null);
   const handleOpenTools = useCallback(() => {
@@ -3982,6 +3983,8 @@ export function App() {
     return () => cancelAnimationFrame(frame);
   }, [parameterTarget]);
 
+  const handleOpenCommandPalette = useCallback(() => setCommandPaletteOpen(true), []);
+  const handleOpenQQ = useCallback(() => setQQOpen(true), []);
   const handleCloseCommandPalette = useCallback(() => setCommandPaletteOpen(false), []);
   const handleOpenShortcuts = useCallback(() => setShortcutsOpen(true), []);
   const handleCloseShortcuts = useCallback(() => setShortcutsOpen(false), []);
@@ -4388,6 +4391,17 @@ export function App() {
 
   const desktopChromeOff = chromeHidden || (holoCardOpen && holoCardSettings.immersive);
   const mobileChromeOff = chromeHidden || mobileFeedback;
+  const canGiveFeedback = !miniStageOpen && !petStatus.open && !holoCardOpen;
+  const quickActions = (
+    <StudioQuickActions
+      onSearch={handleOpenCommandPalette}
+      onOpenGroup={handleOpenQQ}
+      onFeedback={canGiveFeedback ? (regionFeedbackOpen ? closeRegionFeedback : openFeedback) : undefined}
+      feedbackLabel={REGION_FEEDBACK_COPY[locale].button}
+      feedbackOpen={regionFeedbackOpen}
+      feedbackCount={regionFeedbackCount}
+    />
+  );
   return (
     <div
       className={
@@ -4413,6 +4427,7 @@ export function App() {
         <div inert={desktopChromeOff} aria-hidden={desktopChromeOff} className={desktopChromeOff ? 'chrome-off' : 'contents'}>
         <>
           <TopToolbar
+            quickActions={quickActions}
             activeCharacterId={targetCharacterId}
             onSelectCharacter={handleSelectCharacter}
             characterLoading={isSwitchingCharacter}
@@ -4526,6 +4541,7 @@ export function App() {
       {!isObsMode && isMobile && !holoCardOpen && (
         <div inert={mobileChromeOff} aria-hidden={mobileChromeOff} className={mobileChromeOff ? 'chrome-off' : 'contents'}>
         <MobileStudioChrome
+          quickActions={quickActions}
           revealGroup={parameterTarget?.group}
           activeCharacterId={targetCharacterId}
           onSelectCharacter={handleSelectCharacter}
@@ -4974,31 +4990,6 @@ export function App() {
               <Redo2 className="w-3.5 h-3.5" />
             </button>
 
-            <button
-              type="button"
-              disabled={miniStageOpen || petStatus.open}
-              onClick={regionFeedbackOpen ? closeRegionFeedback : openFeedback}
-              aria-pressed={regionFeedbackOpen}
-              className="md3-interactive relative w-7 h-7 rounded-full flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-default hover:bg-black/5 dark:hover:bg-white/10"
-              style={
-                regionFeedbackOpen
-                  ? { background: 'var(--md-sys-color-primary)', color: 'var(--md-sys-color-on-primary)' }
-                  : undefined
-              }
-              data-tooltip={REGION_FEEDBACK_COPY[locale].button}
-              aria-label={REGION_FEEDBACK_COPY[locale].button}
-            >
-              <SquareDashedMousePointer className="w-3.5 h-3.5" />
-              {regionFeedbackCount > 0 && (
-                <span
-                  className="absolute -top-1 -right-1 min-w-[14px] h-[14px] px-0.5 rounded-full text-[9px] font-bold font-mono-num flex items-center justify-center"
-                  style={{ background: '#ff2d2d', color: '#fff' }}
-                >
-                  {regionFeedbackCount}
-                </span>
-              )}
-            </button>
-
             <div className="w-px h-4 mx-0.5" style={{ background: 'var(--hig-separator)' }} />
 
             <button
@@ -5238,6 +5229,7 @@ export function App() {
         </>
       )}
 
+      {qqOpen && !isObsMode && <QQGroupDialog onClose={() => setQQOpen(false)} />}
       {toolsOpen && !isObsMode && (
         <StudioTools
           mobile={isMobile} online={onlineLabel} theme={theme} render={renderOptions} stageThemeLabel={stageThemeLabel}
@@ -5251,22 +5243,22 @@ export function App() {
           onExport={handleExportLook} onImport={handleImportLook}
           onTheme={handleToggleTheme} onHide={handleToggleChrome}
           feedbackLabel={REGION_FEEDBACK_COPY[locale].button}
-          onFeedback={petStatus.open || miniStageOpen || holoCardOpen ? undefined : openFeedback}
-          onSearch={() => setCommandPaletteOpen(true)} onTour={handleReplayTour}
+          onFeedback={canGiveFeedback ? openFeedback : undefined}
+          onSearch={handleOpenCommandPalette} onTour={handleReplayTour}
           onClose={() => setToolsOpen(false)}
         />
       )}
       {manualShare && <ShareFallback {...manualShare} onClose={() => setManualShare(null)} />}
 
       {/* Command Palette (⌘K / Ctrl+K) */}
-      {!isObsMode && (
+      {!isObsMode && commandPaletteOpen && (
         <CommandPalette
-          open={commandPaletteOpen}
           capabilities={capabilities}
           onOpenEditor={handleOpenEditor}
           onClose={handleCloseCommandPalette}
-          activeCharacterId={targetCharacterId}
-          onSelectCharacter={handleSelectCharacter}
+          onOpenGroup={handleOpenQQ}
+          feedbackLabel={REGION_FEEDBACK_COPY[locale].button}
+          onFeedback={canGiveFeedback ? openFeedback : undefined}
           activeExpressionId={activeExpressionId}
           onSelectExpression={handleSelectExpression}
           characterProps={activePack.props}

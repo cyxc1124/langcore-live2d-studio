@@ -6,10 +6,13 @@ export function stageHome(width: number, height: number, guests = 0) {
   const aspect = width / Math.max(1, height);
   const fit = Math.min(1, aspect / 0.75);
   const fill = width > height ? 0.78 : height < 680 ? 0.79 : 0.87;
-  if (!guests)
-    return desktop
-      ? { zoom: 0.88, panX: 0, panY: -0.06 }
-      : { zoom: Math.min(1.53, fill / fit), panX: 0, panY: -0.1 };
+  if (!guests) {
+    if (desktop) return { zoom: 0.88, panX: 0, panY: -0.06 };
+    // Narrow phones show a second row of quick actions above the model.
+    const panY = -0.1;
+    const maxFill = width < 568 ? Math.max(0.42, 1 - panY - 2 * 108 / height) : 1;
+    return { zoom: Math.min(1.53, Math.min(fill, maxFill) / fit), panX: 0, panY };
+  }
 
   const { xs, scale } = slotOffsets(guests + 1);
   // The desktop dock ends at 276px and the inspector occupies 324px on the right.
